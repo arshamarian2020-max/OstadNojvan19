@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انتخاب کتاب ریاضی</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin-top: 0;
+            font-size: 25px;
+        }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .book {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .book h2 {
+            color: #2563eb;
+            font-size: 19px;
+            margin-top: 0;
+        }
+
+        .chapter {
+            display: block;
+            text-decoration: none;
+            color: #334155;
+            background: #f8fafc;
+            padding: 12px;
+            margin-top: 9px;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .chapter:hover {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 12px;
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn.secondary {
+            background: #475569;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>ریاضی استاد نوجوان</h1>
+            <p>کتاب‌ها و فصل‌های پایه {{ grade }}</p>
+            <p>یادگیری ریاضی، قدم‌به‌قدم و اصولی</p>
+        </header>
+
+        <div class="books">
+
+            {% for field, field_books in books.items() %}
+                {% for book_name, chapters in field_books.items() %}
+
+                    <div class="book">
+                        <h2>{{ book_name }}</h2>
+
+                        {% for chapter in chapters %}
+                            <a class="chapter"
+                               href="{{ url_for(
+                                   'chapter_page',
+                                   grade=grade_number,
+                                   field=field,
+                                   book=book_name,
+                                   chapter_number=loop.index
+                               ) }}">
+                                فصل {{ loop.index }}: {{ chapter }}
+                            </a>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+            {% endfor %}
+
+        </div>
+
+        <div class="actions">
+            <a class="btn" href="/">بازگشت به صفحه اصلی</a>
+            <a class="btn secondary" href="/progress">گزارش پیشرفت من</a>
+        </div>
+
+    </div>
+</body>
+</html>

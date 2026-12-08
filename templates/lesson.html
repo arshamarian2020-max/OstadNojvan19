@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ lesson.title }}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Tahoma;
+            background: #f0f4ff;
+            color: #222;
+        }
+
+        header {
+            background: #243b80;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .container {
+            padding: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        h3 {
+            color: #243b80;
+        }
+
+        .formula {
+            background: #edf1ff;
+            padding: 18px;
+            text-align: center;
+            font-size: 23px;
+            direction: ltr;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #243b80;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ریاضی استاد نوجوان</h2>
+    <p>{{ lesson.title }}</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>📚 آموزش درس</h3>
+        <p>{{ lesson.description }}</p>
+    </div>
+
+    <div class="card">
+        <h3>📐 فرمول مهم</h3>
+        <div class="formula">
+            {{ lesson.formula }}
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>✏️ مثال حل‌شده</h3>
+        <p>{{ lesson.example }}</p>
+        <div class="formula">
+            {{ lesson.answer }}
+        </div>
+    </div>
+
+    <a href="/">
+        <button>بازگشت به صفحه اصلی</button>
+    </a>
+
+</div>
+
+</body>
+</html>
+

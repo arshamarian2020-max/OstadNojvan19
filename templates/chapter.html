@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ chapter }} | ریاضی استاد نوجوان</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f3f6fc;
+            margin: 0;
+            color: #202b45;
+            line-height: 2;
+        }
+
+        header {
+            background: #173b78;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 18px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        h2 {
+            color: #173b78;
+            border-bottom: 2px solid #e5ebf5;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #2454a0;
+        }
+
+        .item {
+            background: #f6f8fc;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        .answer {
+            background: #eaf7ef;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccd5e5;
+            border-radius: 8px;
+            font-family: Tahoma;
+            font-size: 16px;
+        }
+
+        button {
+            background: #173b78;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-family: Tahoma;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat {
+            background: #eef3fb;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            color: #173b78;
+        }
+
+        .progress-bg {
+            background: #e5e7eb;
+            height: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: #21864b;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .back {
+            display: inline-block;
+            background: #173b78;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #667085;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>{{ chapter }}</h1>
+    <p>ریاضی استاد نوجوان</p>
+    <p>پایه {{ grade }}</p>
+</header>
+
+<div class="container">
+
+    <div class="section">
+        <h2>معرفی فصل</h2>
+        <p>{{ lesson.introduction }}</p>
+    </div>
+
+    <div class="section">
+        <h2>کارنامه و پیشرفت من</h2>
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="total">۰</strong>
+                کل پاسخ‌ها
+            </div>
+
+            <div class="stat">
+                <strong id="correct">۰</strong>
+                پاسخ درست
+            </div>
+
+            <div class="stat">
+                <strong id="wrong">۰</strong>
+                پاسخ اشتباه
+            </div>
+
+            <div class="stat">
+                <strong id="percent">۰٪</strong>
+                درصد موفقیت
+            </div>
+        </div>
+
+        <h3>میزان پیشرفت</h3>
+
+        <div class="progress-bg">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <p id="progressText">هنوز تمرینی حل نکرده‌ای.</p>
+    </div>
+
+    <div class="section">
+        <h2>اهداف آموزشی</h2>
+
+        {% for objective in lesson.objectives %}
+        <div class="item">{{ loop.index }}. {{ objective }}</div>
+        {% else %}
+        <p>اهدافی ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>آموزش درس</h2>
+
+        {% for item in lesson.lessons %}
+        <div class="item">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.explanation }}</p>
+
+            {% for point in item.key_points %}
+            <p>• {{ point }}</p>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>مثال‌های حل‌شده</h2>
+
+        {% for example in lesson.examples %}
+        <div class="item">
+            <h3>مثال {{ loop.index }}</h3>
+            <p>{{ example.question }}</p>
+
+            {% for step in example.solution %}
+            <p>{{ loop.index }}. {{ step }}</p>
+            {% endfor %}
+
+            <div class="answer">
+                پاسخ نهایی: {{ example.answer }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>فرمول‌های مهم</h2>
+
+        {% for formula in lesson.formulas %}
+        <div class="item">{{ formula }}</div>
+        {% else %}
+        <p>فرمولی ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>تمرین‌های تعاملی</h2>
+
+        {% for exercise in lesson.exercises %}
+        <div class="item">
+
+            <p>
+                **تمرین {{ loop.index }}:**
+                {{ exercise.question }}
+            </p>
+
+            <input
+                type="text"
+                id="answer{{ loop.index }}"
+                placeholder="پاسخ خود را وارد کنید"
+            >
+
+            <button
+                type="button"
+                onclick="checkAnswer(
+                    'answer{{ loop.index }}',
+                    'result{{ loop.index }}',
+                    {{ exercise.answer | tojson }}
+                )"
+            >
+                بررسی پاسخ
+            </button>
+
+            <div
+                class="result"
+                id="result{{ loop.index }}"
+            ></div>
+
+            <details>
+                <summary>مشاهده پاسخ و توضیح</summary>
+
+                <div class="answer">
+                    <p>پاسخ: {{ exercise.answer }}</p>
+                    <p>توضیح: {{ exercise.explanation }}</p>
+                </div>
+            </details>
+
+        </div>
+        {% else %}
+        <p>تمرینی ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>سؤالات چهارگزینه‌ای</h2>
+
+        {% for question in lesson.multiple_choice %}
+        <div class="item">
+            <p>{{ question.question }}</p>
+
+            {% for option in question.options %}
+            <p>{{ loop.index }}. {{ option }}</p>
+            {% endfor %}
+
+            <details>
+                <summary>مشاهده پاسخ</summary>
+
+                <div class="answer">
+                    پاسخ صحیح: {{ question.correct_answer }}
+                    <p>{{ question.explanation }}</p>
+                </div>
+            </details>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>اشتباهات رایج</h2>
+
+        {% for mistake in lesson.common_mistakes %}
+        <div class="item">{{ mistake }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>خلاصه فصل</h2>
+
+        {% for point in lesson.summary %}
+        <div class="item">• {{ point }}</div>
+        {% endfor %}
+    </div>
+
+    <a class="back" href="/grade/{{ request.view_args.grade }}">
+        بازگشت به فهرست کتاب‌ها
+    </a>
+
+    <a class="back" href="/">صفحه اصلی</a>
+
+</div>
+
+<footer>
+    ریاضی استاد نوجوان
+</footer>
+
+<script>
+const storageKey = "riyaziostad_progress_{{ grade }}_{{ book }}_{{ chapter }}";
+
+let stats = {
+    total: 0,
+    correct: 0,
+    wrong: 0
+};
+
+try {
+    const saved = localStorage.getItem(storageKey);
+
+    if (saved) {
+        const parsed = JSON.parse(saved);
+
+        if (
+            Number.isInteger(parsed.total) &&
+            Number.isInteger(parsed.correct) &&
+            Number.isInteger(parsed.wrong) &&
+            parsed.total >= 0 &&
+            parsed.correct >= 0 &&
+            parsed.wrong >= 0 &&
+            parsed.correct + parsed.wrong === parsed.total
+        ) {
+            stats = parsed;
+        }
+    }
+} catch (error) {
+    console.error("خطا در خواندن پیشرفت:", error);
+}
+
+function toEnglishDigits(value) {
+    return String(value)
+        .replace(/[۰-۹]/g, digit =>
+            "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)
+        )
+        .replace(/[٠-٩]/g, digit =>
+            "٠١٢٣٤٥٦٧٨٩".indexOf(digit)
+        );
+}
+
+function normalizeAnswer(value) {
+    return toEnglishDigits(value)
+        .trim()
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .replace(/\s+/g, "");
+}
+
+function saveProgress() {
+    try {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(stats)
+        );
+    } catch (error) {
+        console.error("ذخیره پیشرفت انجام نشد:", error);
+    }
+}
+
+function updateStats() {
+    document.getElementById("total").textContent = stats.total;
+    document.getElementById("correct").textContent = stats.correct;
+    document.getElementById("wrong").textContent = stats.wrong;
+
+    let percent = stats.total === 0
+        ? 0
+        : Math.round(stats.correct / stats.total * 100);
+
+    document.getElementById("percent").textContent =
+        percent + "٪";
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+
+    document.getElementById("progressText").textContent =
+        stats.total === 0
+            ? "هنوز تمرینی حل نکرده‌ای."
+            : "درصد پاسخ‌های درست شما: " + percent + "٪";
+}
+
+function checkAnswer(inputId, resultId, correctAnswer) {
+    const input = document.getElementById(inputId);
+    const result = document.getElementById(resultId);
+
+    if (!input.value.trim()) {
+        result.textContent = "ابتدا پاسخ خود را وارد کن.";
+        result.style.color = "#b45309";
+        return;
+    }
+
+    if (normalizeAnswer(input.value) === normalizeAnswer(correctAnswer)) {
+        result.textContent = "آفرین! پاسخ درست است.";
+        result.style.color = "green";
+
+        stats.correct++;
+    } else {
+        result.textContent = "پاسخ اشتباه است. دوباره تلاش کن.";
+        result.style.color = "red";
+
+        stats.wrong++;
+    }
+
+    stats.total++;
+
+    saveProgress();
+    updateStats();
+}
+
+updateStats();
+</script>
+
+</body>
+</html>

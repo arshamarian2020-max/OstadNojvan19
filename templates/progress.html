@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>کارنامه من | ریاضی استاد نوجوان</title>
+
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f3f6fc;
+            margin: 0;
+            color: #202b45;
+            line-height: 2;
+        }
+
+        header {
+            background: #173b78;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 18px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat {
+            background: #eef3fb;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 26px;
+            color: #173b78;
+        }
+
+        .item {
+            background: #f6f8fc;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        button, .back {
+            background: #173b78;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-family: Tahoma;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .progress-bg {
+            background: #e5e7eb;
+            height: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: #21864b;
+            height: 100%;
+            width: 0%;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>کارنامه تحصیلی من</h1>
+    <p>ریاضی استاد نوجوان</p>
+</header>
+
+<div class="container">
+
+    <div class="section">
+        <h2>آمار کلی من</h2>
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="total">۰</strong>
+                کل پاسخ‌ها
+            </div>
+
+            <div class="stat">
+                <strong id="correct">۰</strong>
+                پاسخ درست
+            </div>
+
+            <div class="stat">
+                <strong id="wrong">۰</strong>
+                پاسخ اشتباه
+            </div>
+
+            <div class="stat">
+                <strong id="percent">۰٪</strong>
+                درصد موفقیت
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>نمودار پیشرفت</h2>
+
+        <div class="progress-bg">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <p id="message">هنوز فعالیتی ثبت نشده است.</p>
+    </div>
+
+    <div class="section">
+        <h2>پیشرفت فصل‌ها</h2>
+        <div id="chapters">
+            در حال بررسی اطلاعات...
+        </div>
+    </div>
+
+    <div class="section">
+        <button onclick="resetProgress()">
+            پاک کردن کارنامه
+        </button>
+
+        <a href="/" class="back">
+            بازگشت به صفحه اصلی
+        </a>
+    </div>
+
+</div>
+
+<script>
+function toPersian(value) {
+    return String(value).replace(/[0-9]/g, digit =>
+        "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]
+    );
+}
+
+function loadProgress() {
+    let total = 0;
+    let correct = 0;
+    let wrong = 0;
+    let chapterCount = 0;
+
+    const chapters = document.getElementById("chapters");
+    chapters.innerHTML = "";
+
+    for (let grade = 7; grade <= 12; grade++) {
+
+        const prefix = "riyaziostad_progress_" + toEnglish(grade) + "_";
+
+        for (let i = 0; i < localStorage.length; i++) {
+
+            const key = localStorage.key(i);
+
+            if (!key || !key.startsWith(prefix)) {
+                continue;
+            }
+
+            try {
+                const data = JSON.parse(localStorage.getItem(key));
+
+                if (
+                    !Number.isInteger(data.total) ||
+                    !Number.isInteger(data.correct) ||
+                    !Number.isInteger(data.wrong) ||
+                    data.total < 0 ||
+                    data.correct < 0 ||
+                    data.wrong < 0 ||
+                    data.correct + data.wrong !== data.total
+                ) {
+                    continue;
+                }
+
+                total += data.total;
+                correct += data.correct;
+                wrong += data.wrong;
+                chapterCount++;
+
+                const item = document.createElement("div");
+                item.className = "item";
+                item.textContent =
+                    "پایه " + toPersian(grade) +
+                    " | " + key.substring(prefix.length) +
+                    " | پاسخ‌ها: " + toPersian(data.total) +
+                    " | درست: " + toPersian(data.correct);
+
+                chapters.appendChild(item);
+
+            } catch (error) {
+                continue;
+            }
+        }
+    }
+
+    document.getElementById("total").textContent = toPersian(total);
+    document.getElementById("correct").textContent = toPersian(correct);
+    document.getElementById("wrong").textContent = toPersian(wrong);
+
+    const percent = total === 0
+        ? 0
+        : Math.round(correct / total * 100);
+
+    document.getElementById("percent").textContent =
+        toPersian(percent) + "٪";
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+
+    document.getElementById("message").textContent =
+        total === 0
+        ? "هنوز فعالیتی ثبت نشده است."
+        : "در " + toPersian(chapterCount) +
+          " فصل فعالیت داشته‌ای. درصد موفقیت: " +
+          toPersian(percent) + "٪";
+
+    if (chapterCount === 0) {
+        chapters.textContent = "هنوز پیشرفتی برای نمایش وجود ندارد.";
+    }
+}
+
+function toEnglish(value) {
+    return String(value);
+}
+
+function resetProgress() {
+    const confirmed = confirm(
+        "آیا مطمئنی می‌خواهی تمام کارنامه ذخیره‌شده را پاک کنی؟"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const keys = [];
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+
+        if (
+            key &&
+            /^riyaziostad_progress_(7|8|9|10|11|12)_/.test(key)
+        ) {
+            keys.push(key);
+        }
+    }
+
+    keys.forEach(key => localStorage.removeItem(key));
+
+    loadProgress();
+}
+
+loadProgress();
+</script>
+
+</body>
+</html>

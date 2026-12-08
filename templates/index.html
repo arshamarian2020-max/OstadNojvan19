@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی استاد نوجوان</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Tahoma, sans-serif;
+            background: #f3f6fc;
+            color: #172554;
+        }
+        header {
+            background: linear-gradient(135deg, #123b75, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 45px 15px;
+        }
+        header h1 { font-size: 30px; margin: 0 0 12px; }
+        header p { margin: 0; line-height: 2; }
+        .container { width: 92%; max-width: 1000px; margin: 25px auto; }
+        .search-box { display: flex; gap: 8px; margin-bottom: 25px; }
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .stat {
+            background: white;
+            padding: 20px 10px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px #0000000a;
+        }
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+        h2 { margin-top: 30px; }
+        .grades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+        }
+        .grade {
+            display: block;
+            background: white;
+            padding: 22px 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #1e40af;
+            border-radius: 12px;
+            font-weight: bold;
+            box-shadow: 0 3px 12px #0000000a;
+        }
+        .grade:hover { background: #dbeafe; }
+        .features {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            line-height: 2.2;
+            margin-top: 25px;
+        }
+        .progress-link {
+            display: block;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        footer { text-align: center; padding: 25px; color: #64748b; }
+        @media (max-width: 500px) {
+            header h1 { font-size: 23px; }
+            .stats { grid-template-columns: 1fr; }
+            .search-box { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>ریاضی استاد نوجوان</h1>
+    <p>آموزش ریاضی پایه‌های هفتم تا دوازدهم، ساده و کاربردی</p>
+</header>
+
+<main class="container">
+    <form class="search-box" action="/search" method="GET">
+        <input type="text" name="q" placeholder="نام کتاب یا فصل را جست‌وجو کن..." required>
+        <button type="submit">جست‌وجو</button>
+    </form>
+
+    <section class="stats">
+        <div class="stat">
+            <strong>{{ grade_stats|length }}</strong>
+            <span>پایه تحصیلی</span>
+        </div>
+        <div class="stat">
+            <strong>{{ total_books }}</strong>
+            <span>کتاب درسی</span>
+        </div>
+        <div class="stat">
+            <strong>{{ total_chapters }}</strong>
+            <span>فصل آموزشی</span>
+        </div>
+    </section>
+
+    <h2>انتخاب پایه تحصیلی</h2>
+    <section class="grades">
+        {% for grade in grade_stats %}
+            <a class="grade" href="/grade/{{ grade.grade }}">
+                پایه {{ grade.grade }}
+            </a>
+        {% endfor %}
+    </section>
+
+    <section class="features">
+        <h2>امکانات آموزشی</h2>
+        <ul>
+            <li>درسنامه و آموزش مفهومی</li>
+            <li>مثال‌های حل‌شده</li>
+            <li>فرمول‌ها و نکات مهم</li>
+            <li>تمرین و آزمون چهارگزینه‌ای</li>
+            <li>پاسخ تشریحی و بررسی اشتباهات</li>
+            <li>خلاصه فصل‌ها</li>
+            <li>پیگیری پیشرفت یادگیری</li>
+        </ul>
+    </section>
+
+    <a class="progress-link" href="/progress">مشاهده پیشرفت تحصیلی</a>
+</main>
+
+<footer>
+    ریاضی استاد نوجوان | یادگیری بهتر، آینده روشن‌تر
+</footer>
+</body>
+</html>
